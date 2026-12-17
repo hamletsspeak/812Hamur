@@ -1,7 +1,6 @@
 import React from "react";
 import heroSticker from "./icons/anim_duck-v2-mobile.png";
 import "./portfolio-design.css";
-import "./portfolio-polish.css";
 
 const technologies = ["React", "TypeScript", "React Native", "Expo"];
 
@@ -10,11 +9,11 @@ export default function Header() {
     <header id="header" className="pf-hero">
       <div className="pf-shell pf-hero-grid">
         <div className="pf-intro">
+          <p className="pf-kicker"><span aria-hidden="true" /> Портфолио · Frontend</p>
           <h1 className="pf-display">Гамлет<br />Урушадзе<span>.</span></h1>
-          <p className="pf-lead">Frontend-разработчик. Делаю интерфейсы для веба и мобильных приложений.</p>
+          <p className="pf-lead">Frontend-разработчик. Собираю веб-интерфейсы и мобильные приложения на React и React Native.</p>
           <div className="pf-actions">
             <a className="pf-button pf-button--primary" href="#projects" onClick={(event) => {
-              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
               const section = document.getElementById("projects");
               if (section) { event.preventDefault(); section.scrollIntoView(); section.focus({ preventScroll: true }); }
             }}>Смотреть проекты <span aria-hidden="true">↓</span></a>
@@ -25,21 +24,17 @@ export default function Header() {
           </ul>
         </div>
 
-        <figure className="pf-hero-art" aria-hidden="true">
-          <div className="pf-hero-plate">
-            <svg className="pf-hero-drawing" viewBox="0 0 480 320" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
-              <path d="M37 67V37h30m346 0h30v30M37 253v30h30m346 0h30v-30M240 38v244M37 160h405" />
-              <ellipse cx="240" cy="164" rx="157" ry="104" />
-              <ellipse cx="240" cy="164" rx="121" ry="104" />
-              <path d="M102 233h276M102 100h276M240 53l31 35m-31-35-31 35" />
-              <path className="pf-hero-drawing-ticks" d="M40 118h10m-10 21h15m-15 42h15m-15 21h10m390-84h-10m10 21h-15m15 42h-15m15 21h-10" />
-            </svg>
-            <img className="pf-hero-duck" src={heroSticker} data-pf-depth alt="" width="156" height="156" decoding="async" />
-            <span className="pf-hero-index">H / 01</span>
-            <span className="pf-hero-plate-mark">✦</span>
+        <div className="pf-console" aria-hidden="true">
+          <div className="pf-console-bar"><span className="pf-console-lights"><i /><i /><i /></span><span>hamletsspeak / workspace</span></div>
+          <div className="pf-console-body">
+            <div className="pf-console-lines">
+              <span className="pf-console-prompt">~ / frontend</span>
+              <strong>От идеи<br /> до интерфейса.</strong>
+              <span className="pf-console-note">01 / WEB & MOBILE</span>
+            </div>
+            <img src={heroSticker} alt="" width="156" height="156" decoding="async" />
           </div>
-          <figcaption><span>Рабочий стол</span><span>hamletsspeak</span></figcaption>
-        </figure>
+        </div>
       </div>
     </header>
   );

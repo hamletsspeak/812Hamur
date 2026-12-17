@@ -19,42 +19,15 @@ export default function PortfolioMotion() {
     const desktop = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)");
     const backgroundLayer = backdrop.current;
     const readingIndicator = indicator.current;
-    const main = document.getElementById("main");
-    const hasViewTimeline = window.CSS?.supports?.("animation-timeline: view()") &&
-      window.CSS.supports("animation-range: entry 0% cover 42%");
-    const seenArt = new Set();
-    const artObserver = !hasViewTimeline && typeof IntersectionObserver !== "undefined"
-      ? new IntersectionObserver((entries) => {
-        for (const { target, isIntersecting } of entries) {
-          if (!isIntersecting) continue;
-          if (!reduceMotion.matches) target.classList.add("pf-art-arrived");
-          artObserver.unobserve(target);
-        }
-      }, { threshold: 0.18 })
-      : null;
-    const watchArt = () => {
-      if (!artObserver || !main) return;
-      main.querySelectorAll(".pc-exhibit").forEach((art) => {
-        if (seenArt.has(art)) return;
-        seenArt.add(art);
-        artObserver.observe(art);
-      });
-    };
     let frame = null;
 
     const update = () => {
       frame = null;
       const readingLine = Math.max(100, Math.min(290, window.innerHeight * 0.32));
       let current = sections[0][0];
-      let heroTravel = 0;
       sections.forEach(([id]) => {
         const section = document.getElementById(id);
-        if (!section) return;
-        const rect = section.getBoundingClientRect();
-        if (rect.top <= readingLine) current = id;
-        if (id === "header" && !hasViewTimeline) {
-          heroTravel = Math.max(0, Math.min(1, (64 - rect.top) / Math.max(1, rect.height)));
-        }
+        if (section && section.getBoundingClientRect().top <= readingLine) current = id;
       });
       setActiveSection((previous) => previous === current ? previous : current);
 
@@ -62,10 +35,15 @@ export default function PortfolioMotion() {
       const progress = Math.max(0, Math.min(1, window.scrollY / range));
       readingIndicator?.style.setProperty("--pf-reading-progress", String(progress));
 
-      const offset = reduceMotion.matches ? 0 : -Math.round(progress * (desktop.matches ? 56 : 24));
+      const offset = reduceMotion.matches ? 0 : -Math.round(progress * (desktop.matches ? 56 : 22));
       backgroundLayer?.style.setProperty("--pf-parallax-offset", `${offset}px`);
-      backgroundLayer?.style.setProperty("--pf-parallax-near", `${Math.round(offset * 0.46)}px`);
-      if (!hasViewTimeline) main?.style.setProperty("--pf-hero-offset", `${reduceMotion.matches ? 0 : Math.round(heroTravel * 18)}px`);
+      if (!desktop.matches && !reduceMotion.matches) {
+        const hero = document.getElementById("header");
+        const drift = Math.round(Math.max(0, Math.min(1, window.scrollY / (hero?.offsetHeight || 1))) * 12);
+        hero?.style.setProperty("--pf-mobile-duck-offset", `${drift}px`);
+      } else {
+        document.getElementById("header")?.style.removeProperty("--pf-mobile-duck-offset");
+      }
     };
 
     const schedule = () => {
@@ -77,13 +55,8 @@ export default function PortfolioMotion() {
     window.addEventListener("resize", schedule, { passive: true });
     desktop.addEventListener?.("change", schedule);
     reduceMotion.addEventListener?.("change", schedule);
-    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(() => {
-      watchArt();
-      schedule();
-    }) : null;
-    const artMounts = artObserver && typeof MutationObserver !== "undefined" ? new MutationObserver(watchArt) : null;
-    if (main) artMounts?.observe(main, { childList: true, subtree: true });
-    watchArt();
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(schedule) : null;
+    const main = document.getElementById("main");
     if (main) observer?.observe(main);
     schedule();
 
@@ -94,10 +67,6 @@ export default function PortfolioMotion() {
       desktop.removeEventListener?.("change", schedule);
       reduceMotion.removeEventListener?.("change", schedule);
       observer?.disconnect();
-      artMounts?.disconnect();
-      artObserver?.disconnect();
-      seenArt.forEach((art) => art.classList.remove("pf-art-arrived"));
-      main?.style.removeProperty("--pf-hero-offset");
       if (frame !== null) window.cancelAnimationFrame(frame);
     };
   }, []);
