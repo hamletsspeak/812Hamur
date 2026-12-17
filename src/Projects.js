@@ -1,237 +1,150 @@
-import React, { useState, useEffect, memo } from 'react';
-import { m, AnimatePresence } from './config/animations';
-import { fadeInFromRightVariant, useScrollAnimation } from './config/animations';
-import { getRepositories } from './services/githubService';
-import { useLanguage } from './contexts/LanguageContext';
-import { PROJECT_DIRECTIONS } from './data/projectsData';
+import React, { useEffect, useState } from "react";
+import { getRepositories } from "./services/githubService";
+import { PROJECT_DIRECTIONS, DEEP_DIVE_PROJECTS } from "./data/projectsData";
+import "./portfolio-design.css";
 
-const DetailRow = ({ label, value }) => (
-  <div>
-    <p className="text-xs uppercase tracking-wide text-slate-500">{label}</p>
-    <p className="text-sm sm:text-base text-slate-700 mt-1 leading-6">{value}</p>
-  </div>
-);
+const cases = [
+  {
+    key: "training", name: "HamoTraining", kind: "Приложение · Тренировки",
+    description: "Журнал тренировок, воды и добавок с визуализацией прогресса по периодам.",
+    stack: ["PostgreSQL", "Chart.js"],
+    contribution: "Сделал журналы, сводные показатели и графики прогресса, чтобы вести историю занятий без отдельных таблиц.",
+    repo: "HamoTraining",
+  },
+  {
+    key: "stream", name: "Sasagram", kind: "Веб-сайт · Стриминг",
+    description: "Расписание, клипы и статусы площадок стримера в одном интерфейсе.",
+    stack: ["Next.js", "TypeScript"],
+    contribution: "Собрал интерфейс и интеграции для расписания, медиаконтента и статусов площадок.",
+    repo: "sasagram", demo: "https://sasavot141.ru",
+  },
+  {
+    key: "desk", name: "ZapretDesk", kind: "Десктоп · Windows",
+    description: "Приложение для управления настройками подключения и диагностики сети.",
+    stack: ["C#", "WPF"],
+    contribution: "Собрал интерфейс для выбора профилей, проверки подключения и работы с настройками DNS.",
+    repo: "ZapretDesk",
+  },
+];
 
-const ProjectCard = memo(({ project, isExpanded, onToggleDetails, onViewGithub }) => {
-  const isSasagramProject = /сасаграм|sasagram/i.test(project?.name || '');
+const gitUrl = (name) => "https://github.com/hamletsspeak/" + name;
 
+function CaseArt({ variant }) {
   return (
-    <m.div
-      variants={fadeInFromRightVariant}
-      {...useScrollAnimation(0.2)}
-      className="glass-card rounded-3xl p-5 sm:p-8 w-full self-start h-fit"
-    >
-      <div className="flex items-start justify-between gap-3 sm:gap-4">
-        <h3 className="text-xl sm:text-2xl font-bold text-slate-900 break-words">{project.name}</h3>
-        {project.stars > 0 && <span className="accent-pill">{project.stars} stars</span>}
-      </div>
-
-      <div className="mt-3 flex flex-wrap gap-2">
-        {(project.directions || []).map((direction) => (
-          <span key={`${project.id}-${direction}`} className="rounded-full bg-sky-50 text-sky-700 px-3 py-1 text-xs font-semibold">
-            {direction}
-          </span>
-        ))}
-      </div>
-
-      <div className="mt-4">
-        <p className="text-slate-600 leading-6 sm:leading-7 text-sm sm:text-base">{project.description || 'Описание отсутствует'}</p>
-
-        <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <DetailRow label="Роль" value={project.role} />
-          <DetailRow label="Сложность" value={project.complexity} />
-        </div>
-
-        <AnimatePresence initial={false}>
-          {isExpanded && (
-            <m.div
-              key="details"
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: 'auto', opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.28, ease: 'easeInOut' }}
-              className="overflow-hidden"
-            >
-              <div className="mt-5 border-t border-slate-200 pt-5 space-y-4">
-                <DetailRow label="Проблема" value={project.problem} />
-                <DetailRow label="Решение" value={project.solution} />
-                <DetailRow label="Результат" value={project.result} />
-                <DetailRow label="Чему научился" value={project.learned} />
-                <div>
-                  <p className="text-xs uppercase tracking-wide text-slate-500">Стек</p>
-                  <div className="mt-2 flex flex-wrap gap-2">
-                    {(project.stack || []).map((item) => (
-                      <span key={`${project.id}-${item}`} className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-700">
-                        {item}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </m.div>
-          )}
-        </AnimatePresence>
-      </div>
-
-      <div className="mt-6 flex gap-3 flex-wrap">
-        <button onClick={() => onToggleDetails(project.id)} className="btn-outline font-semibold">
-          {isExpanded ? 'Скрыть детали' : 'Подробнее'}
-        </button>
-        <button onClick={() => onViewGithub(project.link)} className="btn-primary font-semibold">
-          Смотреть на GitHub
-        </button>
-        {isSasagramProject && (
-          <button onClick={() => window.open('https://sasavot141.ru', '_blank', 'noopener,noreferrer')} className="btn-outline font-semibold">
-            Посмотреть сайт
-          </button>
+    <div className={"pf-case-art pf-case-art--" + variant} aria-hidden="true">
+      <div className="pf-art-window">
+        <div className="pf-art-top"><span /><span /><span /></div>
+        {variant === "training" ? (
+          <div className="pf-art-training">
+            <span>Журнал тренировок</span>
+            <div className="pf-art-bars"><i /><i /><i /><i /><i /><i /><i /></div>
+          </div>
+        ) : variant === "stream" ? (
+          <div className="pf-art-stream">
+            <span>Расписание и клипы</span>
+            <div className="pf-art-video"><i>▶</i><i>▶</i><i>▶</i></div>
+          </div>
+        ) : (
+          <div className="pf-art-desk">
+            <span>Диагностика сети</span>
+            <div><i /><b /><em /></div><div><i /><b /><em /></div><div><i /><b /><em /></div>
+          </div>
         )}
       </div>
-    </m.div>
+    </div>
   );
-});
+}
 
-ProjectCard.displayName = 'ProjectCard';
+function FeaturedCase({ entry, index }) {
+  return (
+    <article className="pf-case" aria-labelledby={"case-" + entry.key}>
+      <CaseArt variant={entry.key} />
+      <div className="pf-case-content">
+        <p className="pf-case-meta"><b>{String(index + 1).padStart(2, "0")}</b>{entry.kind}</p>
+        <h3 id={"case-" + entry.key}>{entry.name}</h3>
+        <p>{entry.description}</p>
+        <ul className="pf-stack" aria-label="Стек проекта">
+          {entry.stack.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+        <details className="pf-case-details">
+          <summary>Мой вклад</summary>
+          <p>{entry.contribution}</p>
+        </details>
+        <div className="pf-card-links">
+          {entry.demo && <a href={entry.demo} target="_blank" rel="noopener noreferrer">Смотреть сайт <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></a>}
+          <a href={gitUrl(entry.repo)} target="_blank" rel="noopener noreferrer" aria-label={"GitHub: " + entry.name}>GitHub <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
+        </div>
+      </div>
+    </article>
+  );
+}
 
-const Projects = () => {
-  const { t } = useLanguage();
-  const [projects, setProjects] = useState([]);
-  const [activeDirection, setActiveDirection] = useState(PROJECT_DIRECTIONS[0]);
-  const [expandedProjectIds, setExpandedProjectIds] = useState(() => new Set());
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+const initialArchive = DEEP_DIVE_PROJECTS.map((project) => ({
+  ...project, name: project.title, description: project.solution, link: gitUrl(project.repoName),
+}));
+
+export default function Projects() {
+  const [projects, setProjects] = useState(initialArchive);
+  const [direction, setDirection] = useState(PROJECT_DIRECTIONS[0]);
+  const [archiveOpen, setArchiveOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [githubLoaded, setGithubLoaded] = useState(false);
 
   useEffect(() => {
-    let isMounted = true;
+    if (!archiveOpen || githubLoaded) return undefined;
+    let active = true;
+    setLoading(true);
+    getRepositories()
+      .then((result) => {
+        if (active && Array.isArray(result) && result.length) setProjects(result);
+      })
+      .catch(() => { /* Keep locally curated fallback. */ })
+      .finally(() => { if (active) { setLoading(false); setGithubLoaded(true); } });
+    return () => { active = false; };
+  }, [archiveOpen, githubLoaded]);
 
-    const fetchProjects = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-        const repos = await getRepositories();
-        if (!isMounted) return;
-        setProjects(repos || []);
-      } catch (err) {
-        if (!isMounted) return;
-        setError(err.message || 'Ошибка загрузки проектов');
-      } finally {
-        if (isMounted) setLoading(false);
-      }
-    };
-
-    fetchProjects();
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
-  const handleViewGithub = (link) => window.open(link, '_blank', 'noopener,noreferrer');
-
-  const filteredProjects = projects.filter((project) => {
-    if (activeDirection === 'Все') return true;
-    return (project.directions || []).includes(activeDirection);
-  });
-
-  const leftColumnProjects = filteredProjects.filter((_, index) => index % 2 === 0);
-  const rightColumnProjects = filteredProjects.filter((_, index) => index % 2 === 1);
-
-  const handleToggleDetails = (projectId) => {
-    setExpandedProjectIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(projectId)) {
-        next.delete(projectId);
-      } else {
-        next.add(projectId);
-      }
-      return next;
-    });
-  };
+  const archive = projects.filter((item) =>
+    !cases.some((entry) => entry.repo.toLowerCase() === (item.repoName || item.name || "").toLowerCase()) &&
+    (direction === "Все" || (item.directions || []).includes(direction)),
+  );
 
   return (
-    <section id="projects" className="snap-start px-5 py-20 sm:py-24">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex items-end justify-between flex-wrap gap-4 mb-8">
-          <div>
-            <span className="accent-pill">Portfolio</span>
-            <h2 className="section-title mt-4 text-slate-900 font-bold text-3xl sm:text-5xl leading-tight">{t('projectsTitle')}</h2>
-            <p className="mt-3 text-slate-600 max-w-xl leading-relaxed">
-              Ключевые кейсы с ролью, стеком и результатом — не просто список репозиториев.
-            </p>
-          </div>
-          <div className="rounded-2xl border border-slate-200 bg-white px-3 sm:px-4 py-2 text-sm sm:text-base text-slate-600">
-            {filteredProjects.length} проектов
-          </div>
+    <section id="projects" className="pf-projects" aria-labelledby="pf-projects-title" tabIndex={-1}>
+      <div className="pf-shell">
+        <div className="pf-section-heading">
+          <p className="pf-kicker"><span aria-hidden="true" /> 01 · Портфолио</p>
+          <h2 className="pf-display" id="pf-projects-title">Избранные проекты<span>.</span></h2>
+          <p>Три работы, которые показывают мой подход к интерфейсам и интеграциям.</p>
         </div>
-
-        <div className="mb-8 flex flex-wrap gap-2">
-          {PROJECT_DIRECTIONS.map((direction) => (
-            <button
-              key={direction}
-              className={activeDirection === direction ? 'btn-primary text-sm' : 'btn-outline text-sm'}
-              onClick={() => setActiveDirection(direction)}
-            >
-              {direction}
-            </button>
-          ))}
-        </div>
-
-        {loading && <div className="glass-card rounded-3xl p-8 text-slate-600">{t('loadingProjects')}</div>}
-
-        {!loading && error && (
-          <div className="glass-card rounded-3xl p-8 border-red-200">
-            <p className="text-red-700">{error}</p>
-          </div>
-        )}
-
-        {!loading && !error && filteredProjects.length > 0 && (
-          <>
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 items-start lg:hidden">
-              {filteredProjects.map((project) => (
-                <ProjectCard
-                  key={project.id}
-                  project={project}
-                  isExpanded={expandedProjectIds.has(project.id)}
-                  onToggleDetails={handleToggleDetails}
-                  onViewGithub={handleViewGithub}
-                />
-              ))}
+        <div className="pf-cases">{cases.map((entry, index) => <FeaturedCase key={entry.key} entry={entry} index={index} />)}</div>
+        <details className="pf-archive" onToggle={(event) => setArchiveOpen(event.currentTarget.open)}>
+          <summary><span>Все проекты</span><span className="pf-archive-indicator" aria-hidden="true" /></summary>
+          <div className="pf-archive-body">
+            <div className="pf-filters" role="group" aria-label="Направление проектов">
+              {PROJECT_DIRECTIONS.map((item) => <button key={item} type="button" aria-pressed={direction === item} onClick={() => setDirection(item)}>{item}</button>)}
             </div>
-
-            <div className="hidden lg:grid lg:grid-cols-2 gap-5 items-start">
-              <div className="space-y-5">
-                {leftColumnProjects.map((project) => (
-                  <ProjectCard
-                    key={project.id}
-                    project={project}
-                    isExpanded={expandedProjectIds.has(project.id)}
-                    onToggleDetails={handleToggleDetails}
-                    onViewGithub={handleViewGithub}
-                  />
+            <p className="pf-archive-count" role="status">{loading ? "Обновляю список GitHub…" : "Проектов в архиве: " + archive.length}</p>
+            {archive.length ? (
+              <div className="pf-archive-grid">
+                {archive.map((project) => (
+                  <article key={project.id} className="pf-archive-card">
+                    <h3>{project.name}</h3>
+                    <p>{project.description}</p>
+                    {DEEP_DIVE_PROJECTS.some((item) => item.repoName === project.repoName) && (
+                      <details className="pf-case-details">
+                        <summary>Подробнее о проекте</summary>
+                        {project.problem && <p><strong>Задача:</strong> {project.problem}</p>}
+                        {project.result && <p><strong>Результат:</strong> {project.result}</p>}
+                      </details>
+                    )}
+                    <a href={project.link} target="_blank" rel="noopener noreferrer" aria-label={"GitHub: " + project.name}>GitHub <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 16 16" fill="none"><path d="M4 12 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
+                  </article>
                 ))}
               </div>
-              <div className="space-y-5">
-                {rightColumnProjects.map((project) => (
-                  <ProjectCard
-                    key={project.id}
-                    project={project}
-                    isExpanded={expandedProjectIds.has(project.id)}
-                    onToggleDetails={handleToggleDetails}
-                    onViewGithub={handleViewGithub}
-                  />
-                ))}
-              </div>
-            </div>
-          </>
-        )}
-
-        {!loading && !error && filteredProjects.length === 0 && (
-          <div className="glass-card rounded-3xl p-8 text-slate-600">
-            Для этого направления пока нет проектов.
+            ) : <p>В этом направлении пока нет проектов в архиве.</p>}
           </div>
-        )}
+        </details>
       </div>
     </section>
   );
-};
-
-export default memo(Projects);
-
+}

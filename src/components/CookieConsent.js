@@ -6,27 +6,27 @@ const CookieConsent = () => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const accepted = localStorage.getItem(COOKIE_KEY);
-    if (!accepted) {
+    try {
+      setVisible(!localStorage.getItem(COOKIE_KEY));
+    } catch {
       setVisible(true);
     }
   }, []);
 
   const handleAccept = () => {
-    localStorage.setItem(COOKIE_KEY, "true");
+    try { localStorage.setItem(COOKIE_KEY, "true"); } catch { /* session-only dismissal */ }
     setVisible(false);
   };
 
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 w-full z-50 flex justify-center items-end pointer-events-none px-4 pb-4">
-      <div className="pointer-events-auto glass-card rounded-2xl shadow-xl p-4 max-w-xl w-full flex flex-col sm:flex-row items-center gap-4">
-        <span className="flex-1 text-sm text-slate-600 leading-relaxed">
-          Сайт использует cookie для базовой работы интерфейса. Продолжая пользоваться сайтом,
-          вы соглашаетесь с этим.
+    <div className="portfolio-cookie">
+      <div className="glass-card rounded-xl p-3 w-full flex flex-wrap items-center gap-2">
+        <span className="flex-1 min-w-[135px] text-xs text-slate-700 leading-relaxed">
+          Сайт использует cookie для работы интерфейса.
         </span>
-        <button type="button" onClick={handleAccept} className="btn-primary font-semibold shrink-0">
+        <button type="button" onClick={handleAccept} className="btn-primary portfolio-cookie-action font-semibold shrink-0">
           Принять
         </button>
       </div>

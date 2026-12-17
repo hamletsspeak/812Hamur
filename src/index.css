@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  --bg: #f3f5f9;
+  --bg: #f5f7fb;
   --bg-soft: #e9eef6;
   --surface: #ffffff;
   --surface-2: #f8fbff;
@@ -12,7 +12,7 @@
   --border: #dbe5f3;
   --accent: #ff6a00;
   --accent-soft: #ffe3cf;
-  --brand: #0ea5e9;
+  --brand: #075db4;
 }
 
 html {
@@ -25,6 +25,7 @@ html {
        url("./fonts/HomeVideo-Regular.otf") format("opentype");
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
@@ -32,6 +33,7 @@ html {
   src: url("./fonts/minecraft.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 
 @font-face {
@@ -39,6 +41,7 @@ html {
   src: url("./fonts/minecraft_0.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
+  font-display: swap;
 }
 
 html,
@@ -50,20 +53,60 @@ body,
 body {
   margin: 0;
   color: var(--text);
-  background:
-    radial-gradient(circle at 8% 12%, #d7ecff 0%, transparent 28%),
-    radial-gradient(circle at 88% 86%, #ffe8dc 0%, transparent 32%),
-    linear-gradient(180deg, #f7f9fc 0%, #eef3fa 100%);
-  font-family: "HomeVideo-Regular", "MinecraftEN", "MinecraftRU", sans-serif;
+  background: var(--bg);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-.navbar-font {
-  font-family: "HomeVideo-Regular", "MinecraftEN", "MinecraftRU", sans-serif !important;
+.portfolio-shell { min-height: 100vh; }
+.portfolio-shell section[id], .portfolio-shell header[id] { scroll-margin-top: 85px; }
+.portfolio-loading { padding: 2rem 1.25rem; color: #475569; }
+.portfolio-nav {
+  position: sticky; top: 0; z-index: 40; background: rgba(248, 250, 253, .95);
+  border-bottom: 1px solid #dfe7f3; backdrop-filter: blur(14px);
 }
+.portfolio-nav-inner {
+  position: relative; min-height: 64px; display: flex; align-items: center;
+  justify-content: space-between; gap: 1rem; max-width: 76rem; margin-inline: auto; padding-inline: 1.25rem;
+}
+.portfolio-brand {
+  display: inline-flex; gap: .65rem; align-items: center; text-decoration: none; color: #10233d;
+  font: 1.07rem "HomeVideo-Regular", "MinecraftEN", monospace;
+}
+.portfolio-brand img { border-radius: .55rem; border: 1px solid #dbe5f3; object-fit: cover; }
+.portfolio-nav-links { display: flex; align-items: center; gap: .25rem; }
+.portfolio-nav-links a { display: block; padding: .65rem .85rem; border-radius: .6rem; color: #33475e; font-weight: 650; }
+.portfolio-nav-links a:hover { background: #e8f0fb; color: var(--brand); }
+.portfolio-menu-toggle { display: none; }
+.portfolio-contact-panel {
+  display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem;
+  background: #112945; color: #fff; padding: clamp(1.45rem, 5vw, 3.75rem); border-radius: 1.45rem;
+}
+.portfolio-contact-label { color: #a1ccfd; font: 700 .75rem system-ui; letter-spacing: .12em; text-transform: uppercase; }
+.portfolio-contact-panel h2 { margin: .65rem 0 .75rem; }
+.portfolio-contact-panel p { color: #d6e5f6; max-width: 42ch; line-height: 1.6; }
+.portfolio-contact-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.portfolio-contact-actions a { display: inline-flex; gap: .55rem; justify-content: space-between; font-weight: 700; }
+.portfolio-contact-actions .btn-primary { background: #fff; color: #123954; border-color: #fff; }
+.portfolio-contact-actions .btn-outline { background: transparent; color: #fff; border-color: #8ca4bd; }
+.portfolio-contact-actions .btn-outline:hover { background: #24496b; }
+:where(a, button, summary):focus-visible { outline: 3px solid #0a62b8; outline-offset: 3px; }
+.portfolio-contact-panel a:focus-visible { outline-color: #b7d9ff; }
 
-.ru-font,
-[lang="ru"] {
-  font-family: "MinecraftRU", "HomeVideo-Regular", sans-serif !important;
+@media (max-width: 639px) {
+  .portfolio-menu-toggle {
+    display: grid; place-items: center; min-width: 44px; min-height: 44px;
+    color: #153658; border-radius: .6rem; border: 1px solid #dbe5f3;
+    background: white;
+  }
+  .portfolio-nav-links { display: none; }
+  .portfolio-nav-links.is-open {
+    display: grid; position: absolute; top: 100%; inset-inline: 1.25rem;
+    padding: .55rem; background: #fff; border: 1px solid #dbe5f3; border-radius: .85rem;
+    box-shadow: 0 12px 30px #152b4624;
+  }
+  .portfolio-nav-links a { min-height: 44px; }
+  .portfolio-contact-panel { align-items: flex-start; flex-direction: column; }
+  .portfolio-contact-actions, .portfolio-contact-actions a { width: 100%; }
 }
 
 .glass-card {
@@ -74,6 +117,7 @@ body {
 }
 
 .section-title {
+  font-family: "HomeVideo-Regular", "MinecraftRU", monospace;
   font-size: clamp(2rem, 5vw, 3.4rem);
   line-height: 1.08;
   letter-spacing: 0.01em;
@@ -100,9 +144,9 @@ body {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  background: var(--brand);
   color: white;
-  border: 1px solid #0284c7;
+  border: 1px solid var(--brand);
   border-radius: 0.9rem;
   padding: 0.75rem 1.2rem;
   transition: 0.2s ease;
@@ -172,3 +216,7 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+.portfolio-cookie { position: fixed; z-index: 45; bottom: 1rem; left: 1rem; width: min(390px, calc(100% - 5.2rem)); }
+.portfolio-cookie .portfolio-cookie-action { padding: .5rem .7rem; font-size: .75rem; min-height: 36px; }
+.portfolio-assistant p { max-width: min(246px, calc(100vw - 64px)); }

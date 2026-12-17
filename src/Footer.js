@@ -33,6 +33,9 @@ const Footer = () => {
             <button type="button" onClick={() => scrollToId("contact")} className="text-slate-600 hover:text-sky-600 transition-colors">
               Контакты
             </button>
+            <a href="/game/index.html" target="_blank" rel="noopener noreferrer" className="text-slate-600 hover:text-sky-600 transition-colors">
+              Игра March3
+            </a>
             <a href={github} target="_blank" rel="noopener noreferrer" className="text-slate-600 hover:text-sky-600 transition-colors">
               GitHub
             </a>
