@@ -106,3 +106,26 @@
 @media (max-width: 640px) {
   .pf-other-projects li { grid-template-columns: 1fr; gap: .15rem; }
 }
+
+.pf-other-heading { display: flex; gap: .5rem 1rem; justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
+.pf-other-heading span, .pf-other-category { color: #425975; font-size: .78rem; }
+.pf-other-controls { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .6rem; margin: .55rem 0 .85rem; }
+.pf-other-search { display: block; flex: 1 1 15rem; max-width: 23rem; }
+.pf-other-search input { display: block; width: 100%; min-height: 44px; padding: .5rem .75rem; border: 1px solid #afc2d9; border-radius: .55rem; font-size: 1rem; background: #fff; color: var(--pf-ink); }
+.pf-other-search input::placeholder { color: #52657d; opacity: 1; }
+.pf-other-filters { display: flex; flex-wrap: wrap; gap: .35rem; }
+.pf-other-filters button, .pf-other-empty button {
+  min-height: 44px; padding: .45rem .65rem; border-radius: .5rem;
+  border: 1px solid #afc2d9; background: #fff; color: #173952;
+  font-size: .83rem; font-weight: 650;
+}
+.pf-other-filters button[aria-pressed=true] { background: var(--pf-accent); border-color: var(--pf-accent); color: #fff; }
+.pf-other-projects li > div { min-width: 0; }
+.pf-other-projects h4 { overflow-wrap: anywhere; margin-top: .1rem; }
+.pf-other-projects li > a { align-self: center; padding-inline: .35rem; }
+.pf-other-empty { border-top: 1px solid var(--pf-line); padding-block: 1rem; color: var(--pf-muted); }
+.pf-other-empty button { margin-top: .5rem; }
+@media (max-width: 640px) {
+  .pf-other-search { max-width: none; }
+  .pf-other-projects li { grid-template-columns: minmax(0, 1fr) auto; }
+}

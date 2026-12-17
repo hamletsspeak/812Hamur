@@ -1,0 +1,19 @@
+[
+  {"name":"Дом ароматного шашлыка","category":"Веб","summary":"Демо сайта мангальной с меню, ценами и корзиной.","site":"https://dom-aromatnogo-shashlyka.vercel.app/"},
+  {"name":"Шашлык Сити","category":"Веб","summary":"Отдельное демо сайта с меню, корзиной и контактами.","site":"https://shashlyk-city.vercel.app/"},
+  {"name":"812Hamur","category":"Веб","summary":"Исходники этого портфолио на React.","repo":"812Hamur"},
+  {"name":"Магазин","category":"Веб","summary":"Прототип витрины интернет-магазина на Next.js и TypeScript.","repo":"magazin"},
+  {"name":"Сапёр","category":"Веб","summary":"Браузерная игра на HTML, CSS и JavaScript.","repo":"testovoe_saper"},
+  {"name":"Rails-App","category":"Веб","summary":"Прототип соцсети с профилями и публикациями на Ruby on Rails.","repo":"Rails-App"},
+  {"name":"Расписание КубГУ","category":"Мобильные","summary":"Исходники клиента расписания на Expo; публичной сборки здесь нет.","repo":"kubsu-schedule-expo"},
+  {"name":"STRIS Labs","category":"Учебные","summary":"Лабораторные по REST API, кэшированию, репликации и очередям.","repo":"stris-labs"},
+  {"name":"InfoSystemsDesign","category":"Учебные","summary":"Проектирование информационной системы и базы данных на примере ломбарда.","repo":"InfoSystemsDesign"},
+  {"name":"Frontend Labs","category":"Учебные","summary":"Лабораторные по вёрстке и JavaScript, включая раннюю версию портфолио.","repo":"Frontend-labs"},
+  {"name":"Go Labs","category":"Учебные","summary":"Лабораторные по Go: от синтаксиса до сетевых сервисов и конкурентности.","repo":"Go-labs"},
+  {"name":"CompVis","category":"Учебные","summary":"Код проекта по компьютерному зрению.","repo":"CompVis"},
+  {"name":"Engineering Prompt Verification System","category":"Учебные","summary":"Учебный проект на Python. Здесь доступен исходный код.","repo":"Engineering_Prompt_Verification_System"},
+  {"name":"SecurityHam","category":"Учебные","summary":"Лабораторные по криптографии на Python.","repo":"SecurityHam"},
+  {"name":"Практика на Ruby","category":"Учебные","summary":"Упражнения и скрипты, сделанные на практике.","repo":"krd-practice"},
+  {"name":"Python Labworks","category":"Учебные","summary":"Университетские лабораторные и практические задачи по Python.","repo":"university-labworks-python"},
+  {"name":"Курсовой проект","category":"Учебные","summary":"Исходники курсовой работы.","repo":"my-coursework-project"}
+]

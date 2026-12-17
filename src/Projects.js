@@ -1,5 +1,6 @@
-import React from "react";
+import React, { useState } from "react";
 import cases from "./data/featuredProjects.json";
+import otherProjects from "./data/otherProjects.json";
 import "./portfolio-design.css";
 
 function CaseArt({ variant }) {
@@ -59,25 +60,66 @@ function ExternalArrow() {
 }
 
 const featured = cases.filter((entry) => entry.key !== "menu");
-const otherProjects = cases.filter((entry) => entry.key === "menu");
+const categories = ["Все", "Веб", "Мобильные", "Учебные"];
+const normalize = (value) => value.toLowerCase().replace(/ё/g, "е").trim();
 
 function OtherProjects() {
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("Все");
+  const words = normalize(query).split(/\s+/).filter(Boolean);
+  const matches = otherProjects.filter((entry) => {
+    if (category !== "Все" && entry.category !== category) return false;
+    const index = normalize([entry.name, entry.category, entry.summary, entry.repo].filter(Boolean).join(" "));
+    return words.every((word) => index.includes(word));
+  });
+  const reset = () => { setQuery(""); setCategory("Все"); };
   return (
-    <div className="pf-other-projects">
-      <h3>Другие проекты</h3>
-      <ul>
-        {otherProjects.map((entry) => (
-          <li key={entry.key}>
-            <div>
-              <h4>{entry.name}</h4>
-              <p>{entry.description}</p>
-            </div>
-            <a href={entry.site} target="_blank" rel="noopener noreferrer"
-              aria-label={"Открыть демо: " + entry.name}>Открыть демо <ExternalArrow /></a>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <section className="pf-other-projects" aria-labelledby="pf-other-title">
+      <div className="pf-other-heading">
+        <h3 id="pf-other-title">Другие проекты</h3>
+        <span role="status" aria-live="polite" aria-atomic="true">
+          Показано: {matches.length} из {otherProjects.length}
+        </span>
+      </div>
+      <div className="pf-other-controls">
+        <label className="pf-other-search">
+          <span className="sr-only">Поиск по остальным проектам</span>
+          <input type="search" value={query} placeholder="Найти проект" onChange={(event) => setQuery(event.target.value)} />
+        </label>
+        <div className="pf-other-filters" role="group" aria-label="Категории остальных проектов">
+          {categories.map((option) => (
+            <button key={option} type="button" aria-pressed={category === option}
+              onClick={() => setCategory(option)}>{option}</button>
+          ))}
+        </div>
+      </div>
+      {matches.length ? (
+        <ul>
+          {matches.map((entry) => (
+            <li key={entry.repo || entry.site}>
+              <div>
+                <span className="pf-other-category">{entry.category}</span>
+                <h4>{entry.name}</h4>
+                <p>{entry.summary}</p>
+              </div>
+              {entry.site ? (
+                <a href={entry.site} target="_blank" rel="noopener noreferrer" aria-label={"Открыть демо: " + entry.name}>
+                  Демо <ExternalArrow />
+                </a>
+              ) : (
+                <a href={"https://github.com/hamletsspeak/" + entry.repo} target="_blank" rel="noopener noreferrer"
+                  aria-label={"Код на GitHub: " + entry.name}>Код <ExternalArrow /></a>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div className="pf-other-empty">
+          <p>Под эти условия ничего не нашлось.</p>
+          <button type="button" onClick={reset}>Сбросить фильтры</button>
+        </div>
+      )}
+    </section>
   );
 }
 
