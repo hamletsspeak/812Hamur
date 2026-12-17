@@ -1,0 +1,52 @@
+[
+  {
+    "key": "stream",
+    "name": "Sasagram",
+    "kind": "Веб-сайт · Стриминг",
+    "description": "Расписание, клипы и записи эфиров на одном сайте стримера.",
+    "stack": [
+      "Next.js",
+      "TypeScript"
+    ],
+    "site": "https://www.sasavot141.ru/",
+    "github": "https://github.com/hamletsspeak/sasagram",
+    "strength": "Интеграции Twitch и Kick, плюс анонимные оценки отдельных эфиров."
+  },
+  {
+    "key": "klar",
+    "name": "KLAR",
+    "kind": "Веб-приложение · Сравнение",
+    "description": "Сравнение вариантов по нескольким критериям.",
+    "stack": [
+      "Веб-приложение",
+      "Vercel"
+    ],
+    "site": "https://opora-dss.vercel.app/",
+    "github": "https://github.com/hamletsspeak/opora-dss",
+    "strength": "ИИ помогает описать задачу. Рейтинг считает алгоритм и показывает, как выбор меняется при других весах."
+  },
+  {
+    "key": "desk",
+    "name": "ZapretDesk",
+    "kind": "Приложение · Windows",
+    "description": "Диагностика подключения и настройки сети на Windows.",
+    "stack": [
+      "C#",
+      "WPF"
+    ],
+    "github": "https://github.com/hamletsspeak/ZapretDesk",
+    "strength": "Диагностика, восстановление настроек DNS и экспорт отчёта в одной утилите."
+  },
+  {
+    "key": "menu",
+    "name": "Дом ароматного шашлыка",
+    "kind": "Веб-сайт · Меню",
+    "description": "Демо сайта мангальной с меню, ценами и корзиной.",
+    "stack": [
+      "Каталог",
+      "Vercel"
+    ],
+    "site": "https://dom-aromatnogo-shashlyka.vercel.app/",
+    "strength": "Меню загружается из API. В мобильной витрине есть цены и корзина; оформление заказа демонстрационное."
+  }
+]

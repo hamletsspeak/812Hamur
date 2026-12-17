@@ -1,0 +1,107 @@
+.portfolio-shell:has(.pf-motion-backdrop) {
+  isolation: isolate;
+}
+
+.pf-motion-backdrop {
+  position: fixed;
+  z-index: -1;
+  inset: -56px 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 86% 22%, #d7ecfb 0, transparent 37%),
+    radial-gradient(ellipse at 9% 66%, #e0e9fa 0, transparent 40%),
+    radial-gradient(circle, #718eaf32 1px, transparent 1.4px);
+  background-size: auto, auto, 25px 25px;
+  transform: translateY(var(--pf-parallax-offset, 0px));
+}
+
+.pf-motion-meter {
+  position: fixed;
+  z-index: 41;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  pointer-events: none;
+}
+
+.pf-motion-meter span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(var(--pf-reading-progress, 0));
+  transform-origin: left center;
+  background: #085db4;
+}
+
+.pf-motion-rail { display: none; }
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.portfolio-scroll-enabled { scroll-snap-type: y proximity; }
+  html.portfolio-scroll-enabled #main > :is(#header, #projects, #about, #contact) {
+    scroll-snap-align: start;
+  }
+}
+
+@media (min-width: 1280px) and (hover: hover) and (pointer: fine) {
+  .pf-motion-rail {
+    display: block;
+    position: fixed;
+    top: 50%;
+    right: 13px;
+    z-index: 36;
+    transform: translateY(-50%);
+  }
+
+  .pf-motion-rail ol {
+    display: grid;
+    gap: 5px;
+    margin: 0;
+    padding: 5px;
+    border: 1px solid #dfe7f3;
+    border-radius: 12px;
+    list-style: none;
+    background: #f9fbfe;
+    box-shadow: 0 8px 26px #18375212;
+  }
+
+  .pf-motion-rail a {
+    position: relative;
+    display: grid;
+    width: 38px;
+    min-height: 38px;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    color: #355474;
+  }
+
+  .pf-motion-rail a:hover,
+  .pf-motion-rail a:focus-visible { background: #e7f1fc; color: #0960ae; }
+  .pf-motion-rail a[aria-current="location"] {
+    border-color: #b6d2ed;
+    background: #075db4;
+    color: #fff;
+  }
+
+  .pf-motion-number { font: 700 .73rem ui-monospace, monospace; }
+  .pf-motion-label {
+    position: absolute;
+    top: 50%;
+    right: calc(100% + 15px);
+    transform: translateY(-50%);
+    width: max-content;
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: #112945;
+    color: white;
+    font: 600 .78rem system-ui, sans-serif;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .pf-motion-rail a:is(:hover, :focus-visible) .pf-motion-label { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-motion-backdrop { transform: none; }
+}

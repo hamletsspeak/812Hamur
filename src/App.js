@@ -1,6 +1,7 @@
 import React, { Suspense, lazy } from "react";
 import { HashRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./Navbar";
+import PortfolioMotion from "./PortfolioMotion";
 import Header from "./Header";
 import Contact from "./Contact";
 import Footer from "./Footer";
@@ -33,6 +34,7 @@ function App() {
                 } />
                 <Route path="*" element={
                   <main id="main">
+                    <PortfolioMotion />
                     <Header />
                     <Suspense fallback={<section id="projects" className="portfolio-loading" role="status">Загружаю проекты…</section>}>
                       <Projects />

@@ -1,12 +1,23 @@
 # 812Hamur
 
-Персональный сайт-портфолио Hamlet Urushadze. Проект показывает резюме, список GitHub-проектов, контакты, AI-ассистента и встроенную WebGL-игру March3.
+Персональный сайт-портфолио Hamlet Urushadze. Проект показывает резюме, избранные проекты, контакты, AI-ассистента и встроенную WebGL-игру March3.
+
+## Избранные проекты
+
+| Проект | Что это | Демо | Код |
+| --- | --- | --- | --- |
+| Sasagram | Сайт стримера: Twitch и Kick, расписание, клипы и записи | [Сайт](https://www.sasavot141.ru/) | [GitHub](https://github.com/hamletsspeak/sasagram) |
+| KLAR | Сравнение вариантов, анализ чувствительности и PDF-отчёт | [Демо](https://opora-dss.vercel.app/) | [GitHub](https://github.com/hamletsspeak/opora-dss) |
+| ZapretDesk | Диагностика и откат сетевых настроек на Windows | — | [GitHub](https://github.com/hamletsspeak/ZapretDesk) |
+| Дом ароматного шашлыка | Демо: мобильное меню, корзина и контакты | [Сайт](https://dom-aromatnogo-shashlyka.vercel.app/) | — |
+
+Витрина сайта берёт только записи из [`src/data/featuredProjects.json`](src/data/featuredProjects.json). Новые репозитории и деплои не добавляются автоматически.
 
 ## Что есть в проекте
 
 - React SPA на Create React App и HashRouter.
 - Главная страница с резюме, проектами, контактами и медиа-блоками.
-- Загрузка публичных репозиториев GitHub с заранее подготовленными описаниями проектов.
+- Витрина из вручную отобранных проектов, включая сайты без открытого репозитория.
 - Supabase Auth, профиль пользователя и хранение пользовательских данных.
 - AI-ассистент через serverless endpoint `/api/ai` и OpenRouter.
 - Встроенная Unity/WebGL-игра в маршруте `#/webgl-game`.
