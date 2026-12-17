@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import cases from "./data/featuredProjects.json";
 import otherProjects from "./data/otherProjects.json";
 import "./portfolio-design.css";
+import "./portfolio-archive.css";
 
 function CaseArt({ variant }) {
   return (
@@ -63,6 +64,21 @@ const featured = cases.filter((entry) => entry.key !== "menu");
 const categories = ["Все", "Веб", "Мобильные", "Учебные"];
 const normalize = (value) => value.toLowerCase().replace(/ё/g, "е").trim();
 
+const archiveGroups = [
+  { category: "Веб", title: "Веб-проекты", label: "WEB", type: "web" },
+  { category: "Мобильные", title: "Мобильные", label: "APP", type: "app" },
+  { category: "Учебные", title: "Учебные работы", label: "LAB", type: "lab" },
+];
+
+function ArchiveIcon({ type }) {
+  const shape = {
+    web: <><rect x="3" y="5" width="18" height="14" rx="1" /><path d="M3 9h18M7 7h1m2 0h1" /></>,
+    app: <><rect x="7" y="3" width="10" height="18" rx="1.5" /><path d="M10 6h4m-3 12h2" /></>,
+    lab: <><path d="M9 3h6m-5 0v7l-5 8a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-8V3M8 15h8" /></>,
+  };
+  return <svg aria-hidden="true" focusable="false" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">{shape[type]}</svg>;
+}
+
 function OtherProjects() {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("Все");
@@ -74,51 +90,72 @@ function OtherProjects() {
   });
   const reset = () => { setQuery(""); setCategory("Все"); };
   return (
-    <section className="pf-other-projects" aria-labelledby="pf-other-title">
-      <div className="pf-other-heading">
+    <section className="pf-other-projects pa-archive" aria-labelledby="pf-other-title">
+      <div className="pa-title">
         <h3 id="pf-other-title">Другие проекты</h3>
-        <span role="status" aria-live="polite" aria-atomic="true">
+        <span className="pa-count" role="status" aria-live="polite" aria-atomic="true">
           Показано: {matches.length} из {otherProjects.length}
         </span>
       </div>
-      <div className="pf-other-controls">
-        <label className="pf-other-search">
-          <span className="sr-only">Поиск по остальным проектам</span>
-          <input type="search" value={query} placeholder="Найти проект" onChange={(event) => setQuery(event.target.value)} />
-        </label>
-        <div className="pf-other-filters" role="group" aria-label="Категории остальных проектов">
-          {categories.map((option) => (
-            <button key={option} type="button" aria-pressed={category === option}
-              onClick={() => setCategory(option)}>{option}</button>
-          ))}
+      <div className="pa-index">
+        <div className="pa-controls">
+          <label className="pa-search">
+            <span className="sr-only">Поиск по остальным проектам</span>
+            <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7"><circle cx="10.8" cy="10.8" r="5.8" /><path d="m15 15 4.5 4.5" /></svg>
+            <input type="search" value={query} placeholder="Найти проект" onChange={(event) => setQuery(event.target.value)} />
+          </label>
+          <div className="pa-filters" role="group" aria-label="Категории остальных проектов">
+            {categories.map((option) => (
+              <button key={option} type="button" aria-pressed={category === option}
+                onClick={() => setCategory(option)}>{option}</button>
+            ))}
+          </div>
         </div>
+        {matches.length ? (
+          <div className="pa-groups">
+            {archiveGroups.map((group) => {
+              const entries = matches.filter((entry) => entry.category === group.category);
+              if (!entries.length) return null;
+              return (
+                <div className={"pa-drawer pa-drawer--" + group.type} key={group.type}>
+                  <div className="pa-folder">
+                    <span className="pa-folder-symbol"><ArchiveIcon type={group.type} /></span>
+                    <h4 id={"pa-" + group.type}>{group.title}</h4>
+                    <span className="pa-folder-code" aria-hidden="true">{group.label}</span>
+                  </div>
+                  <ul aria-labelledby={"pa-" + group.type}>
+                    {entries.map((entry) => {
+                      const fileIndex = otherProjects.indexOf(entry) + 1;
+                      return (
+                        <li key={entry.repo || entry.site}>
+                          <span className="pa-file-id" aria-hidden="true">{String(fileIndex).padStart(2, "0")}</span>
+                          <div className="pa-file-copy">
+                            <h5>{entry.name}</h5>
+                            <p>{entry.summary}</p>
+                          </div>
+                          {entry.site ? (
+                            <a href={entry.site} target="_blank" rel="noopener noreferrer" aria-label={"Открыть демо: " + entry.name}>
+                              Демо <ExternalArrow />
+                            </a>
+                          ) : (
+                            <a href={"https://github.com/hamletsspeak/" + entry.repo} target="_blank" rel="noopener noreferrer"
+                              aria-label={"Код на GitHub: " + entry.name}>Код <ExternalArrow /></a>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="pa-empty">
+            <p>Под эти условия ничего не нашлось.</p>
+            <button type="button" onClick={reset}>Сбросить фильтры</button>
+          </div>
+        )}
       </div>
-      {matches.length ? (
-        <ul>
-          {matches.map((entry) => (
-            <li key={entry.repo || entry.site}>
-              <div>
-                <span className="pf-other-category">{entry.category}</span>
-                <h4>{entry.name}</h4>
-                <p>{entry.summary}</p>
-              </div>
-              {entry.site ? (
-                <a href={entry.site} target="_blank" rel="noopener noreferrer" aria-label={"Открыть демо: " + entry.name}>
-                  Демо <ExternalArrow />
-                </a>
-              ) : (
-                <a href={"https://github.com/hamletsspeak/" + entry.repo} target="_blank" rel="noopener noreferrer"
-                  aria-label={"Код на GitHub: " + entry.name}>Код <ExternalArrow /></a>
-              )}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="pf-other-empty">
-          <p>Под эти условия ничего не нашлось.</p>
-          <button type="button" onClick={reset}>Сбросить фильтры</button>
-        </div>
-      )}
     </section>
   );
 }
