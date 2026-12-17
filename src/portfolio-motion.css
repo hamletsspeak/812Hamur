@@ -7,12 +7,82 @@
   z-index: -1;
   inset: -56px 0;
   pointer-events: none;
+  overflow: clip;
+}
+
+.pf-motion-backdrop::before,
+.pf-motion-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pf-motion-backdrop::before {
   background:
-    radial-gradient(ellipse at 86% 22%, #d7ecfb 0, transparent 37%),
-    radial-gradient(ellipse at 9% 66%, #e0e9fa 0, transparent 40%),
-    radial-gradient(circle, #718eaf32 1px, transparent 1.4px);
-  background-size: auto, auto, 25px 25px;
-  transform: translateY(var(--pf-parallax-offset, 0px));
+    radial-gradient(ellipse at 87% 22%, #cfe7fb 0, transparent 38%),
+    radial-gradient(ellipse at 8% 67%, #e1e9fa 0, transparent 44%),
+    radial-gradient(ellipse at 91% 86%, #f5e6d9 0, transparent 34%);
+  transform: translate3d(0, var(--pf-parallax-offset, 0px), 0);
+}
+
+.pf-motion-backdrop::after {
+  background:
+    linear-gradient(#496d9d0b 1px, transparent 1px),
+    linear-gradient(90deg, #496d9d0b 1px, transparent 1px),
+    radial-gradient(circle, #597b9a2c 1px, transparent 1.35px);
+  background-size: 104px 104px, 104px 104px, 26px 26px;
+  transform: translate3d(0, var(--pf-parallax-near, 0px), 0);
+}
+
+@media (max-width: 700px) {
+  .pf-motion-backdrop::before {
+    background:
+      radial-gradient(ellipse at 105% 26%, #d2eafb 0, transparent 55%),
+      radial-gradient(ellipse at -5% 61%, #e4e9fb 0, transparent 63%),
+      radial-gradient(ellipse at 92% 93%, #f9e9de 0, transparent 37%);
+  }
+  .pf-motion-backdrop::after { opacity: .8; }
+}
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% cover 42%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pc-exhibit {
+      view-timeline-name: --portfolio-art-in-view;
+      view-timeline-axis: block;
+    }
+    .pc-exhibit [data-pf-depth] {
+      animation: pf-art-arrive 1s cubic-bezier(.15, .55, .28, 1) both;
+      animation-timeline: --portfolio-art-in-view;
+      animation-range: entry 0% cover 42%;
+    }
+    #header {
+      view-timeline-name: --portfolio-hero-exit;
+      view-timeline-axis: block;
+    }
+    .pf-hero-art [data-pf-depth] {
+      animation: pf-hero-drift 1s linear both;
+      animation-timeline: --portfolio-hero-exit;
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@supports not ((animation-timeline: view()) and (animation-range: entry 0% cover 42%)) {
+  @media (prefers-reduced-motion: no-preference) {
+    .pf-hero-art [data-pf-depth] { transform: translate3d(0, var(--pf-hero-offset, 0px), 0); }
+    .pc-exhibit.pf-art-arrived [data-pf-depth] { animation: pf-art-arrive 470ms cubic-bezier(.15, .55, .28, 1) both; }
+  }
+}
+
+@keyframes pf-hero-drift {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(0, 18px, 0); }
+}
+
+@keyframes pf-art-arrive {
+  0% { transform: translate3d(0, 15px, 0) scale(.93); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
 }
 
 .pf-motion-meter {
@@ -103,5 +173,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pf-motion-backdrop { transform: none; }
+  .pf-motion-backdrop::before, .pf-motion-backdrop::after { transform: none; }
 }

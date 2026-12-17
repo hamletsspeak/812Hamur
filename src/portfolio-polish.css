@@ -1,0 +1,45 @@
+.pf-hero { padding-block: clamp(45px, 6vw, 88px) clamp(36px, 5vw, 74px); }
+.pf-hero .pf-display { margin-top: 0; }
+.pf-hero .pf-lead { max-width: 39ch; }
+.pf-hero-art { min-width: 0; width: 100%; margin: 0; }
+.pf-hero-plate {
+  position: relative; display: grid; place-items: center; overflow: hidden;
+  aspect-ratio: 3 / 2; background: #dce8f5; color: #233d54; isolation: isolate;
+  border: 1px solid #aebfd2; border-radius: 2px;
+}
+.pf-hero-drawing {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  stroke: #7794ac; stroke-width: 1; opacity: .65;
+}
+.pf-hero-drawing-ticks { stroke: #234a6f; }
+.pf-hero-duck { position: relative; z-index: 1; display: block; width: 51%; height: auto; filter: drop-shadow(0 13px 10px #29435844); }
+.pf-hero-index, .pf-hero-plate-mark { position: absolute; z-index: 2; color: #233d54; }
+.pf-hero-index { left: 10px; top: 8px; font: 650 .67rem/1.3 ui-monospace, monospace; }
+.pf-hero-plate-mark { right: 12px; bottom: 8px; font-size: .94rem; }
+.pf-hero-art figcaption {
+  display: flex; justify-content: space-between; gap: .75rem; margin-top: .55rem;
+  color: #415b73; font-size: .78rem;
+}
+.pf-hero .pf-button { transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease; }
+.pf-hero .pf-button:active { background: #dbe8f5; color: #17314f; }
+
+.pf-about { padding-block: clamp(52px, 8vw, 106px); color: #142a42; }
+.pf-about-layout { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(2rem, 8vw, 7rem); }
+.pf-about .pf-display { margin: 0 0 1rem; font-size: clamp(2.2rem, 5vw, 4rem); }
+.pf-about .pf-display span { color: #075db4; }
+.pf-about-intro > p { line-height: 1.65; color: #405771; max-width: 37ch; }
+.pf-about-history h3 { font-weight: 750; margin-bottom: .85rem; }
+.pf-about-history ol { margin: 0; padding: 0; list-style: none; }
+.pf-about-history li { border-top: 1px solid #b8c9da; padding-block: 1rem; }
+.pf-about-history li:last-child { border-bottom: 1px solid #b8c9da; }
+.pf-about-history h4 { margin: .22rem 0 .4rem; font-size: 1.125rem; font-weight: 750; }
+.pf-about-history li p { color: #405771; line-height: 1.55; }
+.pf-about-history .pf-about-period { color: #224e79; font-size: .79rem; font-variant-numeric: tabular-nums; }
+.pf-about-company { font-weight: 600; }
+
+@media (max-width: 640px) {
+  .pf-hero { padding-top: 33px; }
+  .pf-hero-plate { aspect-ratio: 1.95; }
+  .pf-hero-duck { width: 44%; }
+  .pf-about-layout { grid-template-columns: 1fr; gap: 1.8rem; }
+}
